@@ -17,12 +17,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.12"
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: |-
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME}"
+          test -d "${ANDROID_HOME}/platforms/android-35"
       - name: Build plugin
         run: gradle --no-daemon make
       - name: Collect .cs3
