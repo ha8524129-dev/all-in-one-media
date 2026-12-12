@@ -1,15 +1,19 @@
-# ALL IN ONE MEDIA — CloudStream
+# All-in-One Media — CloudStream
 
-This repository is the project home for a CloudStream plugin.
+Initial CloudStream plugin project with an automated .cs3 build workflow.
 
-## Current status
+## Implemented in the first build
+- Dailymotion public video search and playback integration.
+- CloudStream .cs3 packaging through GitHub Actions.
 
-**Development scaffold only — no installable .cs3 release yet.** The project is being set up against the official CloudStream plugin Gradle template. A successful GitHub Actions build and a tested plugin release are required before this can be installed.
+## Planned catalogue
+Movies, series, anime, Korean and other Asian content, dubbed content, and a separate 18+ category are planned; they are not all implemented in this first build.
 
-## Scope
+## Limitations
+Subscription services such as Netflix, Prime Video, Disney+ and similar platforms may be listed as official-site links only unless they provide supported playback access. This project does not bypass DRM, subscriptions, paywalls, logins, or geographic restrictions, and does not distribute unauthorized copyrighted streams. Any 18+ integration must use lawful sources and comply with applicable law and platform rules.
 
-The intended interface is a single CloudStream repository with separate integrations for services that permit access. Subscription/DRM services may only be represented by official-site links or supported official playback. This project will not bypass DRM, paywalls, logins, or distribute unauthorized copyrighted streams.
+## Install
+After a successful GitHub Actions run, open Releases and download the .cs3 asset. A failed build will not produce a valid installable release.
 
-## Build
-
-The GitHub Actions workflow builds the plugin when the project is ready. Releases will be published only after a successful build and validation.
+## Local build
+Requires JDK 17, Android SDK, and Gradle 8.12. Run: gradle make
