@@ -2,13 +2,9 @@ name: Build CloudStream plugin
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
-    paths:
-      - '**.kt'
-      - '**.kts'
-      - '**.gradle'
-      - 'gradle.properties'
-      - '.github/workflows/build.yml'
+    branches: [main, master]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,16 +13,27 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
-      - uses: gradle/actions/setup-gradle@v3
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '7.3.3'
-          cache-disabled: true
+          gradle-version: "8.12"
+      - uses: android-actions/setup-android@v3
       - name: Build plugin
-        run: gradle --no-daemon --no-build-cache --refresh-dependencies :AllInOneMedia:make
-      - name: Upload plugin artifact
-        uses: actions/upload-artifact@v4
+        run: gradle --no-daemon make
+      - name: Collect .cs3
+        run: |
+          mkdir -p release
+          find . -type f -name "*.cs3" -exec cp {} release/ \;
+          test -n "$(find release -type f -name '*.cs3' -print -quit)"
+      - uses: actions/upload-artifact@v4
         with:
           name: all-in-one-media-cs3
-          path: '**/build/*.cs3'
+          path: release/*.cs3
           if-no-files-found: error
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: All-in-One Media build ${{ github.run_number }}
+          files: release/*.cs3
+          generate_release_notes: true
