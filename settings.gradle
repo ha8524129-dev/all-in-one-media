@@ -1,0 +1,6 @@
+rootProject.name = 'AllInOneMedia'
+file('.').eachDir { dir ->
+    if (new File(dir, 'build.gradle').exists() || new File(dir, 'build.gradle.kts').exists()) {
+        include dir.name
+    }
+}
