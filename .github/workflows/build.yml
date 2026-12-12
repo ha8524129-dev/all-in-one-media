@@ -21,7 +21,7 @@ jobs:
         with:
           gradle-version: '7.3.3'
       - name: Build plugin
-        run: gradle :AllInOneMedia:make
+        run: gradle --no-daemon --refresh-dependencies --stacktrace :AllInOneMedia:make
       - name: Upload plugin artifact
         uses: actions/upload-artifact@v4
         with:
