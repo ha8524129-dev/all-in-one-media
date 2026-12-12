@@ -6,6 +6,7 @@ on:
     paths:
       - '**.kt'
       - '**.kts'
+      - '**.gradle'
       - 'gradle.properties'
       - '.github/workflows/build.yml'
 jobs:
@@ -16,13 +17,13 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '11'
       - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '7.6.4'
+          gradle-version: '7.3.3'
           cache-disabled: true
       - name: Build plugin
-        run: gradle --no-daemon --no-build-cache --refresh-dependencies --stacktrace :AllInOneMedia:make
+        run: gradle --no-daemon --no-build-cache --refresh-dependencies :AllInOneMedia:make
       - name: Upload plugin artifact
         uses: actions/upload-artifact@v4
         with:
