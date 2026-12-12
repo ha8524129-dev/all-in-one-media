@@ -1,0 +1,28 @@
+name: Build CloudStream plugin
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.kt'
+      - '**.kts'
+      - 'gradle.properties'
+      - '.github/workflows/build.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+      - name: Build plugin
+        run: gradle :AllInOneMedia:make
+      - name: Upload plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-in-one-media-cs3
+          path: '**/build/*.cs3'
+          if-no-files-found: error
